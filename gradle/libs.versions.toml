@@ -8,6 +8,16 @@ lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 kotlin = "2.2.10"
 composeBom = "2026.02.01"
+ksp = "2.3.6" #Genera código automáticamente durante la compilación de tu proyecto
+hilt = "2.60.1" # Permite implementar inyección de dependencias para que las clases reciban los objetos que necesitan.
+retrofit = "2.11.0" # Facilita realizar solicitudes HTTP a una API REST y convertir las respuestas en objetos.
+moshi = "1.15.1" # Convierte datos JSON en objetos Kotlin y viceversa.
+okhttp = "4.12.0" # Gestiona las conexiones HTTP y permite configurar solicitudes, tiempos de espera e interceptores.
+navigationCompose = "2.8.5" # Permite navegar entre pantallas de una aplicación Jetpack Compose.
+hiltNavigationCompose = "1.2.0" # Facilita la integración de Hilt y los ViewModel con la navegación de Compose.
+coil = "2.7.0" # Permite cargar y mostrar imágenes, por ejemplo, desde direcciones URL en una interfaz Android.
+coroutines = "1.9.0" # Permite ejecutar operaciones asíncronas y suspender tareas sin bloquear el hilo principal.
+mockk = "1.14.9"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -25,7 +35,41 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 
+# Hilt
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+
+# Retrofit + Moshi
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+converter-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit" }
+moshi = { group = "com.squareup.moshi", name = "moshi", version.ref = "moshi" }
+moshi-kotlin = { group = "com.squareup.moshi", name = "moshi-kotlin", version.ref = "moshi" }
+moshi-kotlin-codegen = { group = "com.squareup.moshi", name = "moshi-kotlin-codegen", version.ref = "moshi" }
+
+# OkHttp
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+
+#NavigationCompose
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# Coil
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil", module = "io.coil-kt:coil-compose"}
+
+#Icons
+compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+
+#Testing
+# Testing
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+#sirve para convertir objetos de Kotlin en un formato que pueda almacenarse, transmitirse o reconstruirse posteriormente.
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
