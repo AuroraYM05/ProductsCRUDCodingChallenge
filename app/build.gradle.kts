@@ -12,6 +12,15 @@ plugins {
 }
 
 android {
+
+    packaging {
+        resources {
+            excludes += "/META-INF/INDEX.LIST"
+            excludes += "/META-INF/DEPENDENCIES"
+            excludes += "/META-INF/io.netty.versions.properties"
+        }
+    }
+
     namespace = "com.aurora03.productsandboxcrud"
     compileSdk {
         version = release(37)
@@ -28,12 +37,6 @@ android {
             "String",
             "BASE_URL",
             "\"${localProperties.getProperty("BASE_URL")}\""
-        )
-
-        buildConfigField(
-            "String",
-            "ACCESS_TOKEN",
-            "\"${localProperties.getProperty("ACCESS_TOKEN")}\""
         )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -79,6 +82,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.firebase.appdistribution.gradle)
     testImplementation(libs.junit)
 
     //Dependencias agregadas
