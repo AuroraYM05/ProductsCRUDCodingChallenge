@@ -39,6 +39,11 @@ android {
             "\"${localProperties.getProperty("BASE_URL")}\""
         )
 
+        buildConfigField(
+            "String",
+            "SANDBOX_ID",
+            "\"${localProperties.getProperty("SANDBOX_ID", "")}\""
+        )
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

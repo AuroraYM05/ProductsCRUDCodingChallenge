@@ -10,9 +10,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface AppRepository {
 
-    fun createSandbox(
-
-    ): Flow<Resource<Sandbox>>
+    fun createSandbox(): Flow<Resource<Sandbox>>
 
     //Creación del producto
     fun createProduct(
@@ -41,8 +39,5 @@ interface AppRepository {
 
     //Obtiene un producto por el ID
     fun getProductById(id: String): Flow<Resource<Product>>
-
-
-
 
 }
