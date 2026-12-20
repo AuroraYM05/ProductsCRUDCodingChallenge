@@ -35,11 +35,11 @@ class AppRepositoryImpl @Inject constructor(
     override fun getProducts(
         page: Int,
         limit: Int,
-        search: String?,
-        status: String?,
-        categoryId: String?,
-        sort: String?,
-        order: String?,
+        //search: String?,
+        //status: String?,
+        //categoryId: String?,
+        //sort: String?,
+        //order: String?,
     ): Flow<Resource<ProductPage>> = flow {
         emit(Resource.Loading) //Estado inicial de la función
 

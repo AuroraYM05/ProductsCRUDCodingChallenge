@@ -8,6 +8,7 @@ data class ProductPage(
 data class Product(
     val id: String,
     val spaceId: String,
+
     val ownerId: String?,
     val name: String,
     val description: String,
