@@ -1,8 +1,8 @@
 package com.aurora03.productsandboxcrud.data.repository
 
 import android.util.Log
-import com.aurora03.productsandboxcrud.BuildConfig.SANDBOX_ID
 import com.aurora03.productsandboxcrud.core.util.Resource
+import com.aurora03.productsandboxcrud.data.local.SandboxDataStore
 import com.aurora03.productsandboxcrud.data.mapper.ProductMapper
 import com.aurora03.productsandboxcrud.data.mapper.SandboxMapper
 import com.aurora03.productsandboxcrud.data.model.ApiErrorResponseDto
@@ -24,6 +24,7 @@ class AppRepositoryImpl @Inject constructor(
     private val apiService: ApiService,
     private val productMapper: ProductMapper,
     private val sandboxMapper: SandboxMapper,
+    private val sandboxDataStore: SandboxDataStore,
     private val moshi: Moshi
 ): AppRepository {
 
@@ -46,9 +47,15 @@ class AppRepositoryImpl @Inject constructor(
         try {
             Log.d(TAG, "Iniciando la peticion de productos.")
 
+            val spaceId = getSandboxSpaceId()
+
+            if (spaceId == null){
+                emit(Resource.Error("No existe un sandbox guardado. Crea uno nuevamente"))
+                return@flow
+            }
             //Guarda la petición
             val responseProducts = apiService.getProducts(
-                spaceId = SANDBOX_ID,
+                spaceId = spaceId,
                 page = page,
                 limit = limit,
             )
@@ -71,6 +78,20 @@ class AppRepositoryImpl @Inject constructor(
                 //Convertimos el json en un objeto Kotlin
                 val apiError = errorJson?.let { json ->
                     errorAdapter.fromJson(json)
+                }
+                //Comprobamos si el servidor respondio que el sandbox ya no existe
+                val isSandboxNotFound = responseProducts.code() == 404 &&
+                        apiError?.error?.message?.contains("El espacio indicado no existe",
+                        ignoreCase = true) == true
+                //Si el error corresponde a un sandbox inexistente
+                if (isSandboxNotFound){
+                    //Se elimina la información del sandbox inactivo o eliminado
+                    sandboxDataStore.clearSandbox()
+                    //Se informa que es necesario para crear un sandbox.
+                    emit(Resource.Error(
+                        "Tu sandbox ya no existe. Crea uno nuevo para continuar"))
+                    //Se finaliza el flujo
+                    return@flow
                 }
                 //Se obtiene el error del parametro fields
                 val errorFields = apiError?.error?.fields
@@ -107,7 +128,14 @@ class AppRepositoryImpl @Inject constructor(
     override fun getProductById(id: String): Flow<Resource<Product>> = flow {
         emit(Resource.Loading)
         try {
-            val response = apiService.getProductById(spaceId = SANDBOX_ID, id = id)
+            val spaceId = getSandboxSpaceId()
+
+            if (spaceId == null){
+                emit(Resource.Error("No existe un sandbox guardado," +
+                        "Crea uno nuevamente"))
+                return@flow
+            }
+            val response = apiService.getProductById(spaceId = spaceId, id = id)
             if (response.isSuccessful){
                 val dto = response.body()?.data
                 if (dto != null){
@@ -137,7 +165,7 @@ class AppRepositoryImpl @Inject constructor(
             throw e
         }catch (e: Exception){
             emit(Resource.Error(message = "No fue posible cargar el detalle del producto. " +
-                    "Verifica tu conexión a internet e intentalo nuevamente"))
+                    "Verifica tu conexión a internet e intentalo nuevamente", e))
         }
     }
 
@@ -156,6 +184,9 @@ class AppRepositoryImpl @Inject constructor(
 
                 if (dto != null){
                     val sandbox = sandboxMapper.mapToDomainSandbox(dto)
+                    //Guarda los datos del sandbox en DataStore
+                    sandboxDataStore.saveSandbox(sandbox)
+                    //Se informa que termino correctamente
                     emit(Resource.Success(data = sandbox))
                 } else {
                     emit(Resource.Error("La respuesta esta vacia"))
@@ -185,8 +216,15 @@ class AppRepositoryImpl @Inject constructor(
             //Se convierte el request
             val productRequest = productMapper.mapToDataProductRequest(request)
 
+            val spaceId = getSandboxSpaceId()
+
+            if (spaceId == null){
+                emit(Resource.Error("No existe un sandbox guardado," +
+                        "Crea uno nuevamente"))
+                return@flow
+            }
             Log.d(TAG, "Iniciando la creación del producto.")
-            val response = apiService.createProduct(spaceId = SANDBOX_ID, request = productRequest)
+            val response = apiService.createProduct(spaceId = spaceId, request = productRequest)
 
             if (response.isSuccessful){
                 val dto = response.body()?.data
@@ -224,8 +262,16 @@ class AppRepositoryImpl @Inject constructor(
             val productUpdateRequest = productMapper.mapToDataProductUpdateRequest(request)
             Log.d(TAG, "Iniciando la actualización del producto.")
 
+            val spaceId = getSandboxSpaceId()
+
+            if (spaceId == null){
+                emit(Resource.Error("No existe un sandbox guardado," +
+                        "Crea uno nuevamente"))
+                return@flow
+            }
+
             //Se llama al apiservice enviando el spaceid, id y request.
-            val response = apiService.updateProduct(spaceId = SANDBOX_ID, id = id, request = productUpdateRequest)
+            val response = apiService.updateProduct(spaceId = spaceId, id = id, request = productUpdateRequest)
 
             if (response.isSuccessful){
                 val dto = response.body()?.data
@@ -268,8 +314,16 @@ class AppRepositoryImpl @Inject constructor(
         //Indica que la operación esta iniciando
         emit(Resource.Loading)
         try {
+            val spaceId = getSandboxSpaceId()
+
+            if (spaceId == null){
+                emit(Resource.Error("No existe un sandbox guardado," +
+                        "Crea uno nuevamente"))
+                return@flow
+            }
+
             //Se llama al apiservice enviando el spaceId y el id del producto a eliminar
-            val response = apiService.deleteProduct(spaceId = SANDBOX_ID, id = id)
+            val response = apiService.deleteProduct(spaceId = spaceId, id = id)
 
             if (response.isSuccessful){
                 emit(Resource.Success(Unit))
@@ -286,5 +340,15 @@ class AppRepositoryImpl @Inject constructor(
                         "Verifica tu conexion e intentalo nuevamente", e
             ))
         }
+    }
+
+    // Recupera los datos completos del sandbox guardado localmente.
+    override fun getSavedSandbox(): Flow<Sandbox?> {
+        return sandboxDataStore.sandbox
+    }
+
+    // Recupera el identificador del sandbox almacenado localmente.
+    private suspend fun getSandboxSpaceId(): String? {
+        return sandboxDataStore.getSpaceId()
     }
 }

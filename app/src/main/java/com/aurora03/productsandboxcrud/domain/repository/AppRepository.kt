@@ -12,6 +12,8 @@ interface AppRepository {
 
     fun createSandbox(): Flow<Resource<Sandbox>>
 
+    fun getSavedSandbox(): Flow<Sandbox?>
+
     //Creación del producto
     fun createProduct(
         request: ProductRequest

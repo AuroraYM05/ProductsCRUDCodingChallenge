@@ -39,11 +39,6 @@ android {
             "\"${localProperties.getProperty("BASE_URL")}\""
         )
 
-        buildConfigField(
-            "String",
-            "SANDBOX_ID",
-            "\"${localProperties.getProperty("SANDBOX_ID", "")}\""
-        )
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -116,6 +111,8 @@ dependencies {
 
     //icons
     implementation(libs.compose.material.icons.extended)
+
+    implementation(libs.androidx.datastore.preferences)
 
     //Test
     //Pruebas
