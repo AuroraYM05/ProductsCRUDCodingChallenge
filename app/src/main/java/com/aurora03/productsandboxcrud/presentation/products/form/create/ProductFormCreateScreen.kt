@@ -25,11 +25,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -42,20 +46,34 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora03.productsandboxcrud.R
 import com.aurora03.productsandboxcrud.presentation.products.form.ProductFormAction
+import com.aurora03.productsandboxcrud.presentation.products.form.ProductFormEvent
 import com.aurora03.productsandboxcrud.presentation.products.form.ProductFormState
 import com.aurora03.productsandboxcrud.presentation.products.form.ProductFormViewModel
 import com.aurora03.productsandboxcrud.presentation.products.form.components.ProductDropdownSelector
 import com.aurora03.productsandboxcrud.ui.theme.Inter
 import com.aurora03.productsandboxcrud.ui.theme.ProductSandboxCRUDTheme
+import kotlinx.coroutines.flow.collectLatest
 
 
 @Composable
 fun ProductFormCreateScreen(
-    onNavigateBack:() -> Unit,
+    onNavigateBack:() -> Unit, //Cuando el usuario cancela o regresa
+    onProductCreated: () -> Unit, //Cuando se crea exitosamente el producto
     viewModel: ProductFormViewModel = hiltViewModel()
 ){
     val uiState by viewModel.uiFormState.collectAsStateWithLifecycle()
 
+    LaunchedEffect(viewModel) {
+        viewModel.uiEvent.collectLatest { event ->
+            when(event){
+                ProductFormEvent.ProductCreated -> {
+                    onProductCreated()
+                }
+
+                ProductFormEvent.ProductUpdated -> Unit
+            }
+        }
+    }
     ProductFormCreateContent (
         state = uiState,
         onAction = {action ->
@@ -81,7 +99,7 @@ private fun ProductFormCreateContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Creación de productos",
+                        text = stringResource(R.string.txt_topbar_title),
                         fontSize = 20.sp,
                         fontFamily = Inter,
                         fontWeight = FontWeight.Medium,
@@ -95,7 +113,7 @@ private fun ProductFormCreateContent(
                         Icon(
                             painter = painterResource(R.drawable.back_img),
                             contentDescription =
-                                stringResource(R.string.icon_back)
+                                stringResource(R.string.icon_back_description)
                         )
 
                     }
@@ -128,7 +146,7 @@ private fun ProductFormCreateContent(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.create),
-                        contentDescription = stringResource(R.string.status_product),
+                        contentDescription = stringResource(R.string.icon_create_description),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
@@ -168,7 +186,8 @@ private fun ProductFormCreateContent(
                 ) {
                     Icon(
                         painterResource(R.drawable.box_open_filler),
-                        contentDescription = "Calificación",
+                        contentDescription = stringResource(
+                            R.string.icon_create_box_description),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(48.dp),
                         )
@@ -190,7 +209,7 @@ private fun ProductFormCreateContent(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Información del producto",
+                            text = stringResource(R.string.text_product_info),
                             fontFamily = Inter,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
@@ -198,7 +217,7 @@ private fun ProductFormCreateContent(
                         )
 
                         Text(
-                            text = "Agrega los datos del producto para incorporarlo al catálogo.",
+                            text = stringResource(R.string.text_info_message),
                             fontFamily = Inter,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -211,18 +230,18 @@ private fun ProductFormCreateContent(
                 onValueChange = {value  ->
                     onAction(ProductFormAction.OnNameChange(value))},
                 label = {
-                    Text("Nombre del producto")
+                    Text(stringResource(R.string.product_name_label))
                 },
                 leadingIcon = {
                     Icon(
                         painter = painterResource(R.drawable.box_filler),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.icon_name_description),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 },
                 placeholder = {
-                    Text("Ej. Soporte para laptop")
+                    Text(stringResource(R.string.product_name_placeholder))
                 },
                 modifier = Modifier
                     .fillMaxWidth(),
@@ -237,18 +256,18 @@ private fun ProductFormCreateContent(
                 onValueChange = {value  ->
                     onAction(ProductFormAction.OnDescriptionChange(value))},
                 label = {
-                    Text("Descripción")
+                    Text(stringResource(R.string.product_description_label))
                 },
                 leadingIcon = {
                     Icon(
                         painter = painterResource(R.drawable.description_filler),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.icon_description_content),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 },
                 placeholder = {
-                    Text("Describe las características del producto")
+                    Text(stringResource(R.string.product_description_placeholder))
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -273,13 +292,13 @@ private fun ProductFormCreateContent(
                     Row{
                         Icon(
                             painter = painterResource(R.drawable.price_filler),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.icon_price_content),
                             modifier = Modifier.size(25.dp),
                             tint = MaterialTheme.colorScheme.primary
                         )
 
                         Text(
-                            text = "Precio",
+                            text = stringResource(R.string.txt_product_price),
                             fontFamily = Inter,
                             fontWeight = FontWeight.Medium,
                             fontSize = 14.sp,
@@ -294,7 +313,7 @@ private fun ProductFormCreateContent(
                         onValueChange = {value  ->
                             onAction(ProductFormAction.OnPriceChange(value))},
                         placeholder = {
-                            Text("0.00")
+                            Text(stringResource(R.string.product_price_placeholder))
                         },
                         modifier = Modifier.fillMaxWidth()
                             .height(56.dp),
@@ -304,7 +323,7 @@ private fun ProductFormCreateContent(
 
                 }
                 ProductDropdownSelector(
-                    label = "Moneda",
+                    label = stringResource(R.string.product_currency_label),
                     selectedOption = state.productCurrency,
                     options = listOf("MXN", "USD", "EUR"),
                     onOptionSelected = {value  ->
@@ -320,13 +339,13 @@ private fun ProductFormCreateContent(
                 Row {
                     Icon(
                         painter = painterResource(R.drawable.stock_filler),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.icon_description_content),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
 
                     Text(
-                        text = "Disponibles",
+                        text = stringResource(R.string.txt_product_stock),
                         fontFamily = Inter,
                         fontWeight = FontWeight.Medium,
                         fontSize = 14.sp,
@@ -340,7 +359,7 @@ private fun ProductFormCreateContent(
                     onValueChange = {value  ->
                         onAction(ProductFormAction.OnStockChange(value))},
                     placeholder = {
-                        Text("Escribe la cantidad disponible")
+                        Text(stringResource(R.string.product_stock_placeholder))
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
@@ -352,7 +371,7 @@ private fun ProductFormCreateContent(
             Spacer(modifier = Modifier.height(1.dp))
 
             ProductDropdownSelector(
-                label = "Estado",
+                label = stringResource(R.string.product_status_label),
                 selectedOption = state.productStatus,
                 options = listOf("ACTIVE", "INACTIVE"),
                 onOptionSelected = {value  ->
@@ -369,7 +388,7 @@ private fun ProductFormCreateContent(
 fun ProductFormCreateLightPreview() {
     ProductSandboxCRUDTheme(
         darkTheme = false,
-        dynamicColor = false
+        dynamicColor = false,
     ) {
         ProductFormCreateContent(
             state = ProductFormState(),

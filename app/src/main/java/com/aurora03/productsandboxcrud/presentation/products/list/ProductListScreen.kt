@@ -17,14 +17,18 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -47,10 +51,25 @@ import com.aurora03.productsandboxcrud.ui.theme.ProductSandboxCRUDTheme
 fun ProductListScreen(
     onNavigateToCreate: () -> Unit,
     onNavigateToDetails: (String) -> Unit,
+    productCreated: Boolean,
+    onProductCreatedHandled: () -> Unit,
     viewModel: ProductListViewModel = hiltViewModel(),
 ){
     val uiState by viewModel.uiProductState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
 
+    LaunchedEffect(Unit) {
+        viewModel.onAction(ProductListAction.LoadProducts)
+    }
+
+    LaunchedEffect(productCreated) {
+        if (productCreated){
+            snackbarHostState.showSnackbar(
+                message = "Producto creado correctamente"
+            )
+            onProductCreatedHandled()
+        }
+    }
     //Observa el orden seleccionado en el ViewModel
     //val selectedOrder by viewModel.selectedOrder.collectAsStateWithLifecycle()
 
@@ -60,6 +79,7 @@ fun ProductListScreen(
     ProductListContent(
         state = uiState,
         onNavigateToCreate = onNavigateToCreate,
+        snackbarHostState = snackbarHostState,
        // selectedOrder = selectedOrder,
         //Pasa la función del viewModel que recibe los cambios.
        /** onOrderSelected = {order ->
@@ -82,6 +102,7 @@ fun ProductListScreen(
 @Composable
 private fun ProductListContent(
     onNavigateToCreate: () -> Unit,
+    snackbarHostState: SnackbarHostState,
     state: ProductListState,
     //selectedOrder: String?,
     //onOrderSelected: (String?) -> Unit,
@@ -95,9 +116,29 @@ private fun ProductListContent(
         mutableStateOf("")
     }
 
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            val lastVisibleItemIndex = listState.layoutInfo.visibleItemsInfo
+                .lastOrNull()?.index ?: 0
+
+            val totalItemsCount = listState.layoutInfo.totalItemsCount
+            lastVisibleItemIndex to totalItemsCount
+        }.collect { (lastVisibleItemIndex, totalItemsCount) ->
+            onAction(
+                ProductListAction.OnScrollNearEnd(
+                    lastVisibleItemIndex = lastVisibleItemIndex,
+                    totalItemsCount = totalItemsCount
+                )
+            )
+        }
+    }
+
     Scaffold(
         modifier = Modifier,
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
         topBar = {
             TopAppBar(
                 title = {
@@ -310,7 +351,8 @@ fun ProductListScreenPreview() {
                 products = products,
             ),
             onAction = {},
-            onNavigateToCreate = {}
+            onNavigateToCreate = {},
+            snackbarHostState = remember { SnackbarHostState() },
             //onOrderSelected = {},
             //selectedOrder = null,
             //onStatusSelected = {},
@@ -328,7 +370,8 @@ fun ProductListScreenDarkPreview() {
                 products = products,
             ),
             onAction = {},
-            onNavigateToCreate = {}
+            onNavigateToCreate = {},
+            snackbarHostState = remember { SnackbarHostState() },
             //onOrderSelected = {},
             //selectedOrder = null,
             //onStatusSelected = {},

@@ -18,7 +18,6 @@ import javax.inject.Singleton
 object NetworkModule {
 
     private const val BASE_URL = BuildConfig.BASE_URL
-    private const val SANDBOX_ID = BuildConfig.SANDBOX_ID
 
     @Provides
     @Singleton

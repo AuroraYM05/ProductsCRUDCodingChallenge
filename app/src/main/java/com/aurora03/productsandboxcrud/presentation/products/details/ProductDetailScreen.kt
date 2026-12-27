@@ -60,6 +60,7 @@ import com.aurora03.productsandboxcrud.ui.theme.ProductSandboxCRUDTheme
 fun ProductDetailScreen(
     productId: String,
     onNavigateBack: () -> Unit,
+    onNavigateToEdit: () -> Unit,
     viewModel: ProductDetailViewModel = hiltViewModel()
 ){
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,10 +69,24 @@ fun ProductDetailScreen(
         viewModel.onAction(ProductDetailAction.LoadProduct(productId))
     }
 
+    LaunchedEffect(viewModel) {
+        viewModel.uiEvent.collect { event ->
+            when(event){
+                ProductDetailEvent.ProductDeleted -> {
+                    onNavigateBack()
+                }
+            }
+        }
+    }
+
     ProductDetailContent(
         state = uiState,
-        onEditClick = {},
-        onDeleteClick = {},
+        onEditClick = onNavigateToEdit,
+        onDeleteClick = {
+            viewModel.onAction(
+                ProductDetailAction.DeleteProduct(productId)
+            )
+        },
         onAction = { action ->
             when(action){
                 is ProductDetailAction.NavigateBack -> onNavigateBack()
@@ -95,7 +110,7 @@ private fun ProductDetailContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.txt_titleDetails),
+                        text = stringResource(R.string.txt_Details_title),
                         fontSize = 20.sp,
                         fontFamily = Inter,
                         fontWeight = FontWeight.Medium,
@@ -109,7 +124,7 @@ private fun ProductDetailContent(
                         Icon(
                             painter = painterResource(R.drawable.back_img),
                             contentDescription =
-                                stringResource(R.string.icon_back)
+                                stringResource(R.string.icon_back_description)
                         )
 
                     }
@@ -142,14 +157,15 @@ private fun ProductDetailContent(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.edit_filled),
-                            contentDescription = stringResource(R.string.status_product),
+                            contentDescription = stringResource(R.string.icon_edit_description),
                             modifier = Modifier.size(25.dp),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
 
                         Spacer(modifier = Modifier.width(8.dp))
 
-                        Text("Editar")
+                        Text(
+                            text = stringResource(R.string.txt_edit))
                     }
 
                     Button(
@@ -163,14 +179,14 @@ private fun ProductDetailContent(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.delete),
-                            contentDescription = stringResource(R.string.status_product),
+                            contentDescription = stringResource(R.string.icon_delete_description),
                             modifier = Modifier.size(25.dp),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
 
                         Spacer(modifier = Modifier.width(8.dp))
 
-                        Text("Eliminar")
+                        Text(stringResource(R.string.txt_delete))
                     }
                 }
             }
@@ -236,7 +252,7 @@ private fun ProductDetailContent(
                             } else {
                                 Icon(
                                     imageVector = Icons.Outlined.Inventory2,
-                                    contentDescription = stringResource(R.string.description_image_empty),
+                                    contentDescription = stringResource(R.string.icon_description_empty),
                                     modifier = Modifier.size(100.dp),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -292,7 +308,7 @@ private fun ProductDetailContent(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Text(
-                                    text = stringResource(R.string.description_product),
+                                    text = stringResource(R.string.txt_description_product),
                                     fontFamily = Inter,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 16.sp,
@@ -321,7 +337,7 @@ private fun ProductDetailContent(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.stock_filled),
-                                        contentDescription = stringResource(R.string.stock_product),
+                                        contentDescription = stringResource(R.string.icon_stock_description),
                                         modifier = Modifier.size(25.dp),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
@@ -332,7 +348,7 @@ private fun ProductDetailContent(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween) {
                                         Text(
-                                            text = stringResource(R.string.stock_product),
+                                            text = stringResource(R.string.txt_stock),
                                             fontFamily = Inter,
                                             fontWeight = FontWeight.Medium,
                                             fontSize = 14.sp,

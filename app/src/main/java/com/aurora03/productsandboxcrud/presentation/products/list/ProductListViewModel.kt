@@ -211,7 +211,6 @@ class ProductListViewModel @Inject constructor(
             loadMore()
         }
     }
-
     // Limpiar error de productos
     private fun clearProductsError() {
         _uiProductState.update { currentState ->
@@ -220,11 +219,5 @@ class ProductListViewModel @Inject constructor(
                 errorMessage = null
             )
         }
-    }
-
-    // Ejecución temporal para probar las consultas
-    init {
-        // Log.d("PRUEBA_VIEWMODEL", "AppViewModel se creó")
-        loadProducts()
     }
 }

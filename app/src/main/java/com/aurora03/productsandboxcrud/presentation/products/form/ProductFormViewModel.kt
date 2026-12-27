@@ -5,10 +5,13 @@ import com.aurora03.productsandboxcrud.core.util.Resource
 import com.aurora03.productsandboxcrud.domain.model.ProductRequest
 import com.aurora03.productsandboxcrud.domain.model.ProductUpdateRequest
 import com.aurora03.productsandboxcrud.domain.usecase.CreateProductUseCase
+import com.aurora03.productsandboxcrud.domain.usecase.GetProductByIdUseCase
 import com.aurora03.productsandboxcrud.domain.usecase.UpdateProductUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -18,10 +21,14 @@ import javax.inject.Inject
 @HiltViewModel
 class ProductFormViewModel @Inject constructor(
     private val createProductUseCase: CreateProductUseCase,
-    private val updateProductUseCase: UpdateProductUseCase
+    private val updateProductUseCase: UpdateProductUseCase,
+    private val getProductByIdUseCase: GetProductByIdUseCase
 ): ViewModel(){
     private val _uiFormState = MutableStateFlow(ProductFormState())
     val uiFormState : StateFlow<ProductFormState> = _uiFormState.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<ProductFormEvent>()
+    val uiEvent = _uiEvent.asSharedFlow()
 
     fun onAction(action: ProductFormAction){
         when(action){
@@ -56,6 +63,9 @@ class ProductFormViewModel @Inject constructor(
                 )
             }}
             is ProductFormAction.CreateProduct -> createProduct()
+            is ProductFormAction.LoadProductForEdit -> {
+                loadProductFormEdit(action.productId)
+            }
             is ProductFormAction.UpdateProduct -> updateProduct(action.productId)
             is ProductFormAction.NavigateBack -> {}
             is ProductFormAction.ClearError -> clearError()
@@ -77,6 +87,7 @@ class ProductFormViewModel @Inject constructor(
             _uiFormState.update {
                 it.copy(errorMessage = validationError)
             }
+            return
         }
 
         //Se obtiene el precio escrito por el usuario
@@ -121,10 +132,59 @@ class ProductFormViewModel @Inject constructor(
                                 errorMessage = null
                             )
                         }
+                        _uiEvent.emit(ProductFormEvent.ProductCreated)
                     }
                     is Resource.Error -> {
                         _uiFormState.update { currentState ->
                             currentState.copy(
+                                isLoading = false,
+                                errorMessage = resource.message
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Carga los productos para mostrarlos en el formulario de edición.
+     */
+    private fun loadProductFormEdit(productId: String){
+        viewModelScope.launch {
+            getProductByIdUseCase(productId).collect { resource ->
+                when(resource){
+                    is Resource.Loading -> {
+                        _uiFormState.update { state ->
+                            state.copy(
+                                isLoading = true,
+                                errorMessage = null
+                            )
+                        }
+                    }
+
+                    is Resource.Success -> {
+                        val product = resource.data
+                        _uiFormState.update { state ->
+                            state.copy(
+                                productName = product.name,
+                                productDescription = product.description,
+
+                                productPrice = (product.price / 100.0).toString(),
+                                productStock = product.stock.toString(),
+                                productCurrency = product.currency,
+                                productStatus = product.status,
+                                productId = productId,
+                                productVersion = product.version,
+                                isLoading = false,
+                                errorMessage = null
+                            )
+                        }
+                    }
+
+                    is Resource.Error -> {
+                        _uiFormState.update { state ->
+                            state.copy(
                                 isLoading = false,
                                 errorMessage = resource.message
                             )
@@ -164,6 +224,7 @@ class ProductFormViewModel @Inject constructor(
                                 errorMessage = null
                             )
                         }
+                        _uiEvent.emit(ProductFormEvent.ProductUpdated)
                     }
 
                     is Resource.Error -> {

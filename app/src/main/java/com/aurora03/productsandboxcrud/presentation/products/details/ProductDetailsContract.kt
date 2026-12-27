@@ -26,4 +26,11 @@ sealed interface ProductDetailAction{
      * Accion para limpiar el error mostrado
      */
     data object ClearError : ProductDetailAction
+
+    data class DeleteProduct(val productId: String) : ProductDetailAction
+
+}
+
+sealed interface ProductDetailEvent {
+    data object ProductDeleted : ProductDetailEvent
 }

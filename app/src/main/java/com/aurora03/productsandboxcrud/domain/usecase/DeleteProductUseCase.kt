@@ -8,6 +8,6 @@ import javax.inject.Inject
 class DeleteProductUseCase @Inject constructor(
     private val repository: AppRepository
 ) {
-    operator fun invoke(id: String,): Flow<Resource<Unit>> =
+    operator fun invoke(id: String): Flow<Resource<Unit>> =
         repository.deleteProduct(id)
 }

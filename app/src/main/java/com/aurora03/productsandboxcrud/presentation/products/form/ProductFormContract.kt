@@ -15,6 +15,13 @@ data class ProductFormState(
     val productVersion: Int? = null
 )
 
+
+sealed interface ProductFormEvent{
+    data object ProductCreated: ProductFormEvent
+
+    data object ProductUpdated: ProductFormEvent
+}
+
 sealed interface ProductFormAction{
 
     data class OnNameChange(val value: String) : ProductFormAction
@@ -25,6 +32,8 @@ sealed interface ProductFormAction{
     data class OnStatusChange(val value: String) : ProductFormAction
 
     data object CreateProduct: ProductFormAction
+
+    data class LoadProductForEdit(val productId: String) : ProductFormAction
     data class UpdateProduct(val productId: String): ProductFormAction
 
     data object NavigateBack: ProductFormAction
