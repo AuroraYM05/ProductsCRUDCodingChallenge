@@ -29,14 +29,14 @@ class ProductListViewModel @Inject constructor(
      * Variables para el ordenamiento de los productos
      * Estado privado que almacena el orden seleccionado
      */
-   // private val _selectedOrder = MutableStateFlow<String?>(null)
-    //val selectedOrder: StateFlow<String?> = _selectedOrder.asStateFlow()
+    private val _selectedOrder = MutableStateFlow<String?>(null)
+    val selectedOrder: StateFlow<String?> = _selectedOrder.asStateFlow()
 
     /**
      * Variables para el ordenamiento segun el Status
      */
-   // private val _selectedStatus = MutableStateFlow<String?>(null)
-    //val selectedStatus: StateFlow<String?> = _selectedStatus.asStateFlow()
+    private val _selectedStatus = MutableStateFlow<String?>(null)
+    val selectedStatus: StateFlow<String?> = _selectedStatus.asStateFlow()
 
     //Variables para la paginación
     private var currentPage = 0
@@ -52,18 +52,15 @@ class ProductListViewModel @Inject constructor(
             is ProductListAction.ClearError -> clearProductsError()
             is ProductListAction.OnProductClicked -> {
             }
-            /**
-            is ProductListAction.SearchProducts -> {
-                loadProducts(
-                    search = action.query.takeIf { it.isNotBlank() }
-                )
 
-            }**/
+            is ProductListAction.SearchProducts -> {
+                loadProducts(search = action.query)
+            }
         }
     }
 
     //Recibe la opción seleccionada de Status
-    /**
+
     fun onStatusSelected(status: String?){
         _selectedStatus.value = status
         loadProducts()
@@ -76,7 +73,7 @@ class ProductListViewModel @Inject constructor(
         //Vuelve a cargar los productos aplicando el nuevo orden.
         loadProducts()
     }
-    **/
+
 
     private fun loadProducts(search: String? = currentSearch) {
         //Guarda el texto que se usa para buscar
@@ -89,7 +86,11 @@ class ProductListViewModel @Inject constructor(
         viewModelScope.launch {
             getProductsUseCase(
                 page = 1,
-                limit = pageSize
+                limit = pageSize,
+                search = currentSearch,
+                sort = if (_selectedOrder.value != null) "price" else null,
+                order = _selectedOrder.value,
+                status = _selectedStatus.value
             ).collect { result ->
 
                 when (result) {
@@ -156,7 +157,11 @@ class ProductListViewModel @Inject constructor(
         viewModelScope.launch {
             getProductsUseCase(
                 page = nextPage,
-                limit = pageSize
+                limit = pageSize,
+                search = currentSearch,
+                sort = if (_selectedOrder.value != null) "price" else null,
+                order = _selectedOrder.value,
+                status = _selectedStatus.value
             ).collect { result ->
                 when (result) {
                     is Resource.Loading -> {

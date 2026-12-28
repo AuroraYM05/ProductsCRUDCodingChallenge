@@ -33,7 +33,11 @@ interface ApiService {
     suspend fun getProducts(
         @Header("x-space-id") spaceId: String,
         @Query("page") page: Int,
-        @Query("limit") limit: Int
+        @Query("limit") limit: Int,
+        @Query("sort") sort: String?,
+        @Query("order") order: String?,
+        @Query("search") search: String?,
+        @Query("status") status: String?
     ): Response<ProductResponseDTO>
 
     /** Obtiene un producto por su ID **/

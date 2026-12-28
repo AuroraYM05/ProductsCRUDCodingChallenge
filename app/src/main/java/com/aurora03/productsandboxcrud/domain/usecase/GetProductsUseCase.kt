@@ -1,5 +1,6 @@
 package com.aurora03.productsandboxcrud.domain.usecase
 
+import android.R
 import com.aurora03.productsandboxcrud.core.util.Resource
 import com.aurora03.productsandboxcrud.domain.model.ProductPage
 import com.aurora03.productsandboxcrud.domain.repository.AppRepository
@@ -12,8 +13,16 @@ class GetProductsUseCase @Inject constructor(
     operator fun invoke(
         page: Int = 1,
         limit: Int = 10,
+        search: String? = null,
+        status: String? = null,
+        sort: String? = null,
+        order: String? = null
     ): Flow<Resource<ProductPage>> = repository.getProducts(
         page = page,
-        limit = limit
+        limit = limit,
+        search = search,
+        status = status,
+        sort = sort,
+        order = order
     )
 }

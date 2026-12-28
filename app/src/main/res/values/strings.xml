@@ -8,13 +8,83 @@
     <string name="text_empty_error">No hay productos disponible</string>
 
     <!--Vista ProductDetailScreen-->
-    <string name="txt_titleDetails">Detalle del producto</string>
-    <string name="icon_back">Regresar</string>
-    <string name="description_image_empty">Imagen no disponible</string>
-    <string name="description_product">Descripción:</string>
-    <string name="stock_product">Stock</string>
+    <string name="txt_Details_title">Detalle del producto</string>
+    <string name="icon_back_description">Regresar</string>
+    <string name="icon_edit_description">Editar</string>
+    <string name="txt_edit">Editar</string>
+    <string name="icon_delete_description">Eliminar</string>
+    <string name="txt_delete">Eliminar</string>
+    <string name="icon_description_empty">Imagen no disponible</string>
+    <string name="txt_description_product">Descripción:</string>
+    <string name="icon_stock_description">Stock</string>
+    <string name="txt_stock">Stock</string>
     <string name="status_product">Estado</string>
     <string name="category_product">Categoría</string>
+
+    <!--Vista ProductFormCreateScreen-->
+    <string name="txt_topbar_title">Creación de productos</string>
+    <string name="icon_create_description">Crear Producto</string>
+    <string name="icon_create_box_description">Caja</string>
+    <string name="text_product_info">Información del producto</string>
+    <string name="text_info_message">Agrega los datos del producto para incorporarlo al catálogo.</string>
+    <string name="product_name_label">Nombre del producto</string>
+    <string name="icon_name_description">Icono de nombre del producto</string>
+    <string name="product_name_placeholder">Ej. Soporte para laptop</string>
+    <string name="product_description_label">Descripción</string>
+    <string name="icon_description_content">Descripción</string>
+    <string name="product_description_placeholder">Describe las características del producto</string>
+    <string name="txt_product_price">Precio</string>
+    <string name="icon_price_content">Precio</string>
+    <string name="product_price_placeholder">0.00</string>
+    <string name="product_currency_label">Moneda</string>
+    <string name="icon_stock_content">stock</string>
+    <string name="txt_product_stock">Disponibles</string>
+    <string name="product_stock_placeholder">Escribe la cantidad disponible</string>
+    <string name="product_status_label">Estado</string>
+
+    <!--Vista ProductFormEditScreen-->
+    <string name="txt_topbar_edit">Editar producto</string>
+    <string name="icon_edit_back">Regresar</string>
+    <string name="icon_update_description">Actualizar</string>
+    <string name="txt_update">Actualizar producto</string>
+    <string name="icon_box_onEdit">Caja</string>
+    <string name="txt_title_info">Información del producto</string>
+    <string name="txt_info_onEdit">Modifica los datos del producto</string>
+    <string name="label_product_name">Nombre del producto</string>
+    <string name="icon_description_product_name">Icono de producto</string>
+    <string name="txt_name_placeholder">Ej. Soporte para laptop</string>
+    <string name="txt_description">Descripción</string>
+    <string name="icon_description_product">Descripción</string>
+    <string name="txt_description_placeholder">Describe las características del producto</string>
+    <string name="price_contentdescription">Precio</string>
+    <string name="txt_price">Precio</string>
+
+    <!--Vista SandboxScreen-->
+    <string name="btn_again">Reintentar</string>
+    <string name="txt_title_sandbox">Sandbox</string>
+    <string name="icon_createSandbox_content">Crear sandbox</string>
+    <string name="btn_createSandbox">Crear Sandbox</string>
+    <string name="icon_box">Icono caja</string>
+    <string name="txt_space_info">Tu espacio de trabajo</string>
+    <string name="txt_space_description">
+        Crea tu sandbox para gestionar tus productos</string>
+    <string name="txt_info_content">Información</string>
+    <string name="txt_status_space">Estado del espacio</string>
+    <string name="txt_description_space">
+        Aun no tienes un sandbox creado
+    </string>
+    <string name="icon_adminSandbox_content">Ver productos</string>
+    <string name="btn_adminSandbox">Gestionar productos</string>
+    <string name="txt_message">¡Tu SandBox esta listo!</string>
+    <string name="txt_description_sandbox">
+        Ya puedes gestionar tus productos en tu espacio de trabajo
+    </string>
+    <string name="icon_box_content">Icono caja</string>
+    <string name="label_info">Información del sandbox</string>
+    <string name="txt_spaceId">Space ID</string>
+    <string name="txt_slug">Slug</string>
+    <string name="txt_type">Tipo</string>
+    <string name="txt_expires">Expira</string>
 
     <!--Componente ProductCategoriesSelector-->
     <string name="name_title">Categoría</string>
@@ -42,4 +112,6 @@
     <string name="status_title_default">Estado</string>
     <string name="arrow_down_status">Mostrar opciones</string>
     <string name="check_small_status">Opcion seleccionada</string>
+
+
 </resources>

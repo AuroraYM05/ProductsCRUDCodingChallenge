@@ -1,7 +1,6 @@
 package com.aurora03.productsandboxcrud.data.mapper
 
 import com.aurora03.productsandboxcrud.data.model.ProductSandboxDTO
-import com.aurora03.productsandboxcrud.data.model.SandboxResponseDTO
 import com.aurora03.productsandboxcrud.domain.model.Sandbox
 import javax.inject.Inject
 

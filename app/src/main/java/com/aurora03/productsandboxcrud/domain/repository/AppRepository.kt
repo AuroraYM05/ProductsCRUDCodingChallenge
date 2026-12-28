@@ -32,11 +32,11 @@ interface AppRepository {
     fun getProducts(
         page: Int = 1,
         limit: Int = 10,
-       // search: String? = null,
-       // status: String? = null,
+        search: String? = null,
+        status: String? = null,
         //categoryId: String? = null,
-       // sort: String? = null,
-       // order: String? = null
+        sort: String? = null,
+        order: String? = null
     ): Flow<Resource<ProductPage>>
 
     //Obtiene un producto por el ID

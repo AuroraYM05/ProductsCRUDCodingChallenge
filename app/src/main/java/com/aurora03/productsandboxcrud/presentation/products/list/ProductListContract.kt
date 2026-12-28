@@ -17,5 +17,5 @@ sealed interface ProductListAction {
     data object ClearError: ProductListAction
     data class OnScrollNearEnd(val lastVisibleItemIndex: Int, val totalItemsCount:Int
     ): ProductListAction
-   // data class SearchProducts(val query: String) : ProductListAction
+    data class SearchProducts(val query: String) : ProductListAction
 }

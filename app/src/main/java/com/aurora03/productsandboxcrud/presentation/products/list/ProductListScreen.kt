@@ -1,10 +1,13 @@
 package com.aurora03.productsandboxcrud.presentation.products.list
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -44,6 +47,9 @@ import com.aurora03.productsandboxcrud.R
 import com.aurora03.productsandboxcrud.domain.model.Category
 import com.aurora03.productsandboxcrud.domain.model.Product
 import com.aurora03.productsandboxcrud.presentation.products.components.ProductLisItem
+import com.aurora03.productsandboxcrud.presentation.products.components.ProductSearchField
+import com.aurora03.productsandboxcrud.presentation.products.components.ProductSortSelector
+import com.aurora03.productsandboxcrud.presentation.products.components.ProductStatusSelector
 import com.aurora03.productsandboxcrud.ui.theme.Inter
 import com.aurora03.productsandboxcrud.ui.theme.ProductSandboxCRUDTheme
 
@@ -71,24 +77,24 @@ fun ProductListScreen(
         }
     }
     //Observa el orden seleccionado en el ViewModel
-    //val selectedOrder by viewModel.selectedOrder.collectAsStateWithLifecycle()
+    val selectedOrder by viewModel.selectedOrder.collectAsStateWithLifecycle()
 
     //Observa el status seleccionado en el ViewModel
-    //val selectedStatus by viewModel.selectedStatus.collectAsStateWithLifecycle()
+    val selectedStatus by viewModel.selectedStatus.collectAsStateWithLifecycle()
 
     ProductListContent(
         state = uiState,
         onNavigateToCreate = onNavigateToCreate,
         snackbarHostState = snackbarHostState,
-       // selectedOrder = selectedOrder,
+        selectedOrder = selectedOrder,
         //Pasa la función del viewModel que recibe los cambios.
-       /** onOrderSelected = {order ->
+       onOrderSelected = {order ->
             viewModel.onSortOrderSelected(order)
         },
         selectedStatus = selectedStatus,
         onStatusSelected = {orderStatus ->
             viewModel.onStatusSelected(orderStatus)
-        },**/
+        },
         onAction = { action ->
             when(action){
                 is ProductListAction.OnProductClicked -> onNavigateToDetails(action.productId)
@@ -104,10 +110,10 @@ private fun ProductListContent(
     onNavigateToCreate: () -> Unit,
     snackbarHostState: SnackbarHostState,
     state: ProductListState,
-    //selectedOrder: String?,
-    //onOrderSelected: (String?) -> Unit,
-    //selectedStatus: String?,
-    //onStatusSelected: (String?) -> Unit,
+    selectedOrder: String?,
+    onOrderSelected: (String?) -> Unit,
+    selectedStatus: String?,
+    onStatusSelected: (String?) -> Unit,
     onAction:(ProductListAction) -> Unit
 ){
     val listState = rememberLazyListState()
@@ -174,8 +180,8 @@ private fun ProductListContent(
                 .padding(paddingValues)
         ) {
 
-            Spacer(modifier = Modifier.height(8.dp))
-/**
+            Spacer(modifier = Modifier.height(2.dp))
+
             ProductSearchField(
                 searchQuery = searchQuery,
                 onSearchQueryChange = { newQuery ->
@@ -190,19 +196,23 @@ private fun ProductListContent(
                 }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(3.dp))
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp )
+                    .padding(horizontal = 16.dp, vertical = 8.dp ),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+
             ) {
                     ProductStatusSelector(
+                        modifier = Modifier.weight(1f),
                         selectedStatus = selectedStatus,
                         onStatusSelected = onStatusSelected
                     )
 
                     ProductSortSelector(
+                        modifier = Modifier.weight(1f),
                         //Muestra el orden seleccionado
                         selectedOrder = selectedOrder,
 
@@ -210,9 +220,7 @@ private fun ProductListContent(
                         onOrderSelected = onOrderSelected
                     )
             }
-
-            **/
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(3.dp))
 
             Box(
                 modifier = Modifier
@@ -353,10 +361,10 @@ fun ProductListScreenPreview() {
             onAction = {},
             onNavigateToCreate = {},
             snackbarHostState = remember { SnackbarHostState() },
-            //onOrderSelected = {},
-            //selectedOrder = null,
-            //onStatusSelected = {},
-            //selectedStatus = null,
+            onOrderSelected = {},
+            selectedOrder = null,
+            onStatusSelected = {},
+            selectedStatus = null,
         )
     }
 }
@@ -372,10 +380,10 @@ fun ProductListScreenDarkPreview() {
             onAction = {},
             onNavigateToCreate = {},
             snackbarHostState = remember { SnackbarHostState() },
-            //onOrderSelected = {},
-            //selectedOrder = null,
-            //onStatusSelected = {},
-            //selectedStatus = null,
+            onOrderSelected = {},
+            selectedOrder = null,
+            onStatusSelected = {},
+            selectedStatus = null,
         )
     }
 }

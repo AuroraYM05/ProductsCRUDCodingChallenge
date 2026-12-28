@@ -118,7 +118,7 @@ private fun SandboxContent(
                         onAction(SandboxAction.CreateSandbox)
                     }
                 ) {
-                    Text("Reintentar")
+                    Text(stringResource(R.string.btn_again))
                 }
             }
         }
@@ -143,7 +143,7 @@ private fun SandboxCreateContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Sandbox",
+                        text = stringResource(R.string.txt_title_sandbox),
                         fontSize = 20.sp,
                         fontFamily = Inter,
                         fontWeight = FontWeight.Medium,
@@ -174,14 +174,15 @@ private fun SandboxCreateContent(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.add_sandbox_filler),
-                        contentDescription = stringResource(R.string.status_product),
+                        contentDescription = stringResource(
+                            R.string.icon_createSandbox_content),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
 
                     Spacer(modifier = Modifier.width(8.dp))
 
-                    Text("Crear Sandbox")
+                    Text(stringResource(R.string.btn_createSandbox))
                 }
             }
         }
@@ -204,19 +205,19 @@ private fun SandboxCreateContent(
                 ) {
                 Icon(
                     painterResource(R.drawable.box_open_filler),
-                    contentDescription = "",
+                    contentDescription = stringResource(R.string.icon_box),
                     modifier = Modifier.size(110.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer)
 
                 Text(
-                    text = "Tu espacio de trabajo",
+                    text = stringResource(R.string.txt_space_info),
                     fontFamily = Inter,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 28.sp,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Crea tu sandbox para gestionar tus productos",
+                    text = stringResource(R.string.txt_space_description),
                     fontFamily = Inter,
                     fontWeight = FontWeight.Normal,
                     fontSize = 15.sp,
@@ -253,7 +254,7 @@ private fun SandboxCreateContent(
                 ) {
                     Icon(
                         painterResource(R.drawable.info_filler),
-                        contentDescription = "Calificación",
+                        contentDescription = stringResource(R.string.txt_info_content),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(48.dp),
                     )
@@ -275,7 +276,7 @@ private fun SandboxCreateContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Estado del espacio",
+                        text = stringResource(R.string.txt_status_space),
                         fontFamily = Inter,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
@@ -283,7 +284,7 @@ private fun SandboxCreateContent(
                     )
 
                     Text(
-                        text = "Aun no tienes un sandbox creado",
+                        text = stringResource(R.string.txt_description_space),
                         fontFamily = Inter,
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -312,7 +313,7 @@ private fun SandboxActiveContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Sandbox",
+                        text = stringResource(R.string.txt_title_sandbox),
                         fontSize = 20.sp,
                         fontFamily = Inter,
                         fontWeight = FontWeight.Medium,
@@ -343,14 +344,15 @@ private fun SandboxActiveContent(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.box_product_filler),
-                        contentDescription = stringResource(R.string.status_product),
+                        contentDescription = stringResource(
+                            R.string.icon_adminSandbox_content),
                         modifier = Modifier.size(25.dp),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
 
                     Spacer(modifier = Modifier.width(8.dp))
 
-                    Text("Gestionar productos")
+                    Text(stringResource(R.string.btn_adminSandbox))
                 }
             }
         }
@@ -373,12 +375,12 @@ private fun SandboxActiveContent(
             ) {
                 Icon(
                     painterResource(R.drawable.sandbox_create_filler),
-                    contentDescription = "",
+                    contentDescription = stringResource(R.string.icon_box),
                     modifier = Modifier.size(100.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer)
 
                 Text(
-                    text = "¡Tu SandBox esta listo!",
+                    text = stringResource(R.string.txt_message),
                     fontFamily = Inter,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 28.sp,
@@ -386,7 +388,7 @@ private fun SandboxActiveContent(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Ya puedes gestionar tus productos en tu espacio de trabajo",
+                    text = stringResource(R.string.txt_description_sandbox),
                     fontFamily = Inter,
                     fontWeight = FontWeight.Normal,
                     fontSize = 15.sp,
@@ -418,14 +420,14 @@ private fun SandboxActiveContent(
                     ) {
                         Icon(
                             painterResource(R.drawable.box_filler),
-                            contentDescription = "",
+                            contentDescription = stringResource(R.string.icon_box_content),
                             modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer)
 
                         Spacer(modifier = Modifier.width(8.dp))
 
                         Text(
-                            text = "Información del sandbox",
+                            text = stringResource(R.string.label_info),
                             fontFamily = Inter,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 16.sp,
@@ -440,7 +442,7 @@ private fun SandboxActiveContent(
                     ) {
                             Column {
                                 Text(
-                                    text = "Space ID",
+                                    text = stringResource(R.string.txt_spaceId),
                                     fontFamily = Inter,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
@@ -461,7 +463,7 @@ private fun SandboxActiveContent(
 
                         Column{
                             Text(
-                                text = "Slug",
+                                text = stringResource(R.string.txt_slug),
                                 fontFamily = Inter,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp,
@@ -487,7 +489,7 @@ private fun SandboxActiveContent(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Tipo",
+                                    text = stringResource(R.string.txt_type),
                                     fontFamily = Inter,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 14.sp,
@@ -521,7 +523,7 @@ private fun SandboxActiveContent(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Expira",
+                                    text = stringResource(R.string.txt_expires),
                                     fontFamily = Inter,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 14.sp,

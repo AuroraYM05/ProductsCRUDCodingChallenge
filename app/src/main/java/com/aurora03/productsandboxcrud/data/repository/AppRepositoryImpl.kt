@@ -36,11 +36,11 @@ class AppRepositoryImpl @Inject constructor(
     override fun getProducts(
         page: Int,
         limit: Int,
-        //search: String?,
-        //status: String?,
+        search: String?,
+        status: String?,
         //categoryId: String?,
-        //sort: String?,
-        //order: String?,
+        sort: String?,
+        order: String?,
     ): Flow<Resource<ProductPage>> = flow {
         emit(Resource.Loading) //Estado inicial de la función
 
@@ -58,6 +58,10 @@ class AppRepositoryImpl @Inject constructor(
                 spaceId = spaceId,
                 page = page,
                 limit = limit,
+                search = search,
+                status = status,
+                sort = sort,
+                order = order
             )
             //Se comprueba que la respuesta HTTP sea exitosa
             if (responseProducts.isSuccessful){
