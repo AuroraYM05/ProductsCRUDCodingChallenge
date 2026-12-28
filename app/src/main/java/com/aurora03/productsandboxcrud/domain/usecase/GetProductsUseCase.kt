@@ -1,6 +1,5 @@
 package com.aurora03.productsandboxcrud.domain.usecase
 
-import android.R
 import com.aurora03.productsandboxcrud.core.util.Resource
 import com.aurora03.productsandboxcrud.domain.model.ProductPage
 import com.aurora03.productsandboxcrud.domain.repository.AppRepository
